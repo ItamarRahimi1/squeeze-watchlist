@@ -71,6 +71,7 @@
   tbody tr.data-row:hover{background:var(--panel-2);}
   tbody tr.open{background:rgba(79,209,197,0.03);}
   td{padding:10px 12px; white-space:nowrap;}
+  td.sector-cell{white-space:normal; max-width:150px; word-wrap:break-word; line-height:1.3;}
   td.sym{font-weight:700; font-family:var(--mono); letter-spacing:0.3px;}
   .badge{
     display:inline-block; padding:2px 8px; border-radius:3px; font-size:10.5px;
@@ -78,6 +79,9 @@
   }
   .badge.status-open{color:var(--accent); border-color:var(--accent-dim);}
   .badge.status-closed{color:var(--text-dim);}
+  .chart-cell{padding:6px 12px;}
+  .sparkline{display:block;}
+  .spark-empty{color:var(--text-dim); font-family:var(--mono);}
   .up{color:var(--up);}
   .down{color:var(--down);}
   .warn{color:var(--warn);}
@@ -149,50 +153,55 @@
   <table id="tbl">
     <thead>
       <tr>
-        <th>Symbol</th>
-        <th>Sector</th>
-        <th id="th-added" class="sortable">
-          <span class="tt">Added <span class="sort-arrow" id="sortArrow">⇅</span>
-            <span class="tt-box">Date this symbol was first added to the watchlist after manual review. Click column to sort oldest↔newest.</span>
+        <th class="sortable" data-key="symbol">Symbol <span class="sort-arrow" data-arrow="symbol">⇅</span></th>
+        <th class="sortable" data-key="sector">Sector <span class="sort-arrow" data-arrow="sector">⇅</span></th>
+        <th class="sortable" data-key="dateAdded">
+          <span class="tt">Added <span class="sort-arrow" data-arrow="dateAdded">⇅</span>
+            <span class="tt-box">Date this symbol was first added to the watchlist after manual review. Click column to sort.</span>
           </span>
         </th>
-        <th class="num">
-          <span class="tt">Days
+        <th class="num sortable" data-key="days">
+          <span class="tt">Days <span class="sort-arrow" data-arrow="days">⇅</span>
             <span class="tt-box">Days elapsed since entry. For open positions: days since entry until today. For closed: the actual holding period (frozen).</span>
           </span>
         </th>
-        <th class="num">
-          <span class="tt">Entry
+        <th class="num sortable" data-key="entryPrice">
+          <span class="tt">Entry <span class="sort-arrow" data-arrow="entryPrice">⇅</span>
             <span class="tt-box">Price at the moment the stock was added — the baseline for all return calculations.</span>
           </span>
         </th>
-        <th class="num">
-          <span class="tt">Last
+        <th class="num sortable" data-key="currentPrice">
+          <span class="tt">Last <span class="sort-arrow" data-arrow="currentPrice">⇅</span>
             <span class="tt-box">Most recent price captured the last time you ran an update.</span>
           </span>
         </th>
-        <th class="num">
-          <span class="tt">Return
+        <th class="num sortable" data-key="returnPct">
+          <span class="tt">Return <span class="sort-arrow" data-arrow="returnPct">⇅</span>
             <span class="tt-box">% change from entry price to the last updated price.</span>
           </span>
         </th>
-        <th class="num">
-          <span class="tt">MFE
+        <th class="num sortable" data-key="mfe">
+          <span class="tt">MFE <span class="sort-arrow" data-arrow="mfe">⇅</span>
             <span class="tt-box">Maximum Favorable Excursion — the best close-to-close gain the stock touched at any point since entry. Shows the upside you could have captured.</span>
           </span>
         </th>
-        <th class="num">
-          <span class="tt">MAE
+        <th class="num sortable" data-key="mae">
+          <span class="tt">MAE <span class="sort-arrow" data-arrow="mae">⇅</span>
             <span class="tt-box">Maximum Adverse Excursion — the worst close-to-close drawdown the stock touched since entry. Shows the pain a stop-loss would have had to survive.</span>
           </span>
         </th>
-        <th class="num">
-          <span class="tt">$1K P&L
+        <th class="num sortable" data-key="pnl1k">
+          <span class="tt">$1K P&L <span class="sort-arrow" data-arrow="pnl1k">⇅</span>
             <span class="tt-box">Hypothetical: if you had put exactly $1,000 into this trade, what would the current P&L be? A uniform benchmark to compare stocks regardless of actual position size.</span>
           </span>
         </th>
         <th>
-          <span class="tt">Status
+          <span class="tt">Chart
+            <span class="tt-box">Price movement since entry, built from actual saved data points — grows richer with every update. Green = up since entry, red = down.</span>
+          </span>
+        </th>
+        <th class="sortable" data-key="status">
+          <span class="tt">Status <span class="sort-arrow" data-arrow="status">⇅</span>
             <span class="tt-box">Open = still being tracked live. Closed = you manually locked in a final exit price and return.</span>
           </span>
         </th>
@@ -248,7 +257,7 @@ const stocks = [
   // }
   {
     symbol:"IOVA", sector:"Healthcare — Biotechnology", dateAdded:"2026-07-03",
-    entryPrice:4.31, shortPercent:26.68, rvol:1.38, marketCap:"1.92B", sma20:4.09, sma50:3.86, deltaRSI:null, tradeType:"real", positionSize:null, pnlDollar:null,
+    entryPrice:4.31, shortPercent:26.68, rvol:0.91, marketCap:"1.95B", sma20:4.13, sma50:3.93, deltaRSI:0.42, tradeType:"real", positionSize:null, pnlDollar:null,
     priceHistory:[{d:"2026-07-06",p:4.19},{d:"2026-07-07",p:4.35},{d:"2026-07-08",p:4.28},{d:"2026-07-09",p:4.37}],
     currentPrice:4.37, lastUpdate:"2026-07-10", returnPct:1.39, mfe:1.39, mae:-2.78,
     status:"open", closeDate:null, closePrice:null, closeReturn:null,
@@ -258,7 +267,7 @@ const stocks = [
   },
   {
     symbol:"BLSH", sector:"Technology — Software Infrastructure (crypto exchange)", dateAdded:"2026-07-03",
-    entryPrice:25.57, shortPercent:32.91, rvol:1.22, marketCap:"3.84B", sma20:25.53, sma50:33.16, deltaRSI:null, tradeType:"real", positionSize:null, pnlDollar:null,
+    entryPrice:25.57, shortPercent:32.91, rvol:0.58, marketCap:"3.73B", sma20:25.13, sma50:31.92, deltaRSI:-1.78, tradeType:"real", positionSize:null, pnlDollar:null,
     priceHistory:[{d:"2026-07-06",p:26.57},{d:"2026-07-07",p:25.77},{d:"2026-07-08",p:25.5},{d:"2026-07-09",p:24.8}],
     currentPrice:24.8, lastUpdate:"2026-07-10", returnPct:-3.01, mfe:3.91, mae:-3.01,
     status:"open", closeDate:null, closePrice:null, closeReturn:null,
@@ -268,7 +277,7 @@ const stocks = [
   },
   {
     symbol:"FIG", sector:"Technology — Software (Design/Collaboration)", dateAdded:"2026-07-03",
-    entryPrice:21.34, shortPercent:39.24, rvol:1.26, marketCap:"11.28B", sma20:19.39, sma50:20.24, deltaRSI:null, tradeType:"real", positionSize:null, pnlDollar:null,
+    entryPrice:21.34, shortPercent:39.24, rvol:1.64, marketCap:"11.76B", sma20:19.45, sma50:20.55, deltaRSI:2.42, tradeType:"real", positionSize:null, pnlDollar:null,
     priceHistory:[{d:"2026-07-06",p:21.08},{d:"2026-07-07",p:22.19},{d:"2026-07-08",p:21.67},{d:"2026-07-09",p:22.26}],
     currentPrice:22.26, lastUpdate:"2026-07-10", returnPct:4.31, mfe:4.31, mae:-1.22,
     status:"open", closeDate:null, closePrice:null, closeReturn:null,
@@ -278,42 +287,42 @@ const stocks = [
   },
   {
     symbol:"ABR", sector:"Real Estate — Mortgage REIT", dateAdded:"2026-07-03",
-    entryPrice:5.27, shortPercent:null, rvol:null, marketCap:null, sma20:null, sma50:6.11, deltaRSI:null, tradeType:"real", positionSize:null, pnlDollar:null,
+    entryPrice:5.27, shortPercent:23.52, rvol:0.79, marketCap:"954.11M", sma20:5.16, sma50:5.87, deltaRSI:null, tradeType:"real", positionSize:null, pnlDollar:null,
     priceHistory:[{d:"2026-07-06",p:4.98},{d:"2026-07-07",p:4.94},{d:"2026-07-08",p:4.92},{d:"2026-07-09",p:4.96}],
     currentPrice:4.96, lastUpdate:"2026-07-10", returnPct:-5.88, mfe:0, mae:-6.64,
     status:"open", closeDate:null, closePrice:null, closeReturn:null,
     chartImage:null, chartUrl:null, chartNote:null,
-    notes:"⏳ PENDING: market cap, SMA20, RSI, Short%, RVOL not yet confirmed — source was a multi-chart grid image showing price/SMA50/SMA200 only. Send a Finviz snapshot to complete. SMA200 ≈ 8.24 (low confidence, small text in source image).",
+    notes:"Sector, Short%, RVOL, RSI, Market Cap, SMA20/50 all confirmed via chart + Finviz (internally consistent, Jul 9 close). Entry RSI(14) baseline = 35.62.",
     loading:false
   },
   {
     symbol:"CHH", sector:"Consumer Discretionary — Hotels/Lodging", dateAdded:"2026-07-03",
-    entryPrice:112.37, shortPercent:null, rvol:null, marketCap:null, sma20:null, sma50:110.07, deltaRSI:null, tradeType:"real", positionSize:null, pnlDollar:null,
+    entryPrice:112.37, shortPercent:29.34, rvol:0.73, marketCap:"4.99B", sma20:110.70, sma50:109.25, deltaRSI:null, tradeType:"real", positionSize:null, pnlDollar:null,
     priceHistory:[{d:"2026-07-06",p:107.67},{d:"2026-07-07",p:110.95},{d:"2026-07-08",p:106.39},{d:"2026-07-09",p:109.61}],
     currentPrice:109.61, lastUpdate:"2026-07-10", returnPct:-2.46, mfe:0, mae:-5.32,
     status:"open", closeDate:null, closePrice:null, closeReturn:null,
     chartImage:null, chartUrl:null, chartNote:null,
-    notes:"⏳ PENDING: market cap, SMA20, RSI, Short%, RVOL not yet confirmed — source was a multi-chart grid image showing price/SMA50/SMA200 only. Send a Finviz snapshot to complete. SMA200 ≈ 103.61 (low confidence, small text in source image).",
+    notes:"Sector, Short%, RVOL, RSI, Market Cap, SMA20/50 all confirmed via chart + Finviz (internally consistent, Jul 9 close). Entry RSI(14) baseline = 49.11.",
     loading:false
   },
   {
     symbol:"ENOV", sector:"Healthcare — Medical Devices (Orthopedics)", dateAdded:"2026-07-03",
-    entryPrice:22.50, shortPercent:null, rvol:null, marketCap:null, sma20:null, sma50:23.28, deltaRSI:null, tradeType:"real", positionSize:null, pnlDollar:null,
+    entryPrice:22.50, shortPercent:16.11, rvol:1.71, marketCap:"1.45B", sma20:22.22, sma50:23.38, deltaRSI:null, tradeType:"real", positionSize:null, pnlDollar:null,
     priceHistory:[{d:"2026-07-06",p:25.9},{d:"2026-07-07",p:25.52},{d:"2026-07-08",p:23.63},{d:"2026-07-09",p:25.22}],
     currentPrice:25.22, lastUpdate:"2026-07-10", returnPct:12.09, mfe:15.11, mae:0,
     status:"open", closeDate:null, closePrice:null, closeReturn:null,
-    chartImage:null, chartUrl:null, chartNote:null,
-    notes:"⏳ PENDING: market cap, SMA20, RSI, Short%, RVOL not yet confirmed — source was a multi-chart grid image showing price/SMA50/SMA200 only. Send a Finviz snapshot to complete. SMA200 ≈ 25.92.",
+    chartImage:null, chartUrl:null, chartNote:"CMS reversed reimbursement cuts for Enovis bone growth stimulators (Jul 6) — real catalyst, +6.73% same day as confirmation.",
+    notes:"Sector, Short%, RVOL, RSI, Market Cap, SMA20/50 all confirmed via chart + Finviz (internally consistent, Jul 9 close). Entry RSI(14) baseline = 58.03.",
     loading:false
   },
   {
     symbol:"EPAM", sector:"Technology — IT Services/Software Consulting", dateAdded:"2026-07-03",
-    entryPrice:88.27, shortPercent:null, rvol:null, marketCap:null, sma20:null, sma50:98.04, deltaRSI:null, tradeType:"real", positionSize:null, pnlDollar:null,
+    entryPrice:88.27, shortPercent:20.44, rvol:0.78, marketCap:"4.56B", sma20:85.18, sma50:95.33, deltaRSI:null, tradeType:"real", positionSize:null, pnlDollar:null,
     priceHistory:[{d:"2026-07-06",p:86.85},{d:"2026-07-07",p:89.55},{d:"2026-07-08",p:85.99},{d:"2026-07-09",p:87.29}],
     currentPrice:87.29, lastUpdate:"2026-07-10", returnPct:-1.11, mfe:1.45, mae:-2.58,
     status:"open", closeDate:null, closePrice:null, closeReturn:null,
     chartImage:null, chartUrl:null, chartNote:null,
-    notes:"⏳ PENDING: market cap, SMA20, RSI, Short%, RVOL not yet confirmed — source was a multi-chart grid image showing price/SMA50/SMA200 only. Send a Finviz snapshot to complete. SMA200 ≈ 151.29.",
+    notes:"Sector, Short%, RVOL, RSI, Market Cap, SMA20/50 all confirmed via chart + Finviz (internally consistent, Jul 9 close). Entry RSI(14) baseline = 47.25.",
     loading:false
   },
   {
@@ -328,17 +337,18 @@ const stocks = [
   },
   {
     symbol:"GOGO", sector:"Technology — Inflight Connectivity/Communication Services", dateAdded:"2026-07-03",
-    entryPrice:3.57, shortPercent:null, rvol:null, marketCap:null, sma20:null, sma50:3.93, deltaRSI:null, tradeType:"real", positionSize:null, pnlDollar:null,
+    entryPrice:3.57, shortPercent:18.72, rvol:0.85, marketCap:"488.21M", sma20:3.44, sma50:3.89, deltaRSI:null, tradeType:"real", positionSize:null, pnlDollar:null,
     priceHistory:[{d:"2026-07-06",p:3.83},{d:"2026-07-07",p:3.55},{d:"2026-07-08",p:3.55},{d:"2026-07-09",p:3.61}],
     currentPrice:3.61, lastUpdate:"2026-07-10", returnPct:1.12, mfe:7.28, mae:-0.56,
     status:"open", closeDate:null, closePrice:null, closeReturn:null,
     chartImage:null, chartUrl:null, chartNote:null,
-    notes:"⏳ PENDING: market cap, SMA20, RSI, Short%, RVOL not yet confirmed — source was a multi-chart grid image showing price/SMA50/SMA200 only. Send a Finviz snapshot to complete. SMA200 ≈ 5.52.",
+    notes:"Sector, Short%, RVOL, RSI, Market Cap, SMA20/50 all confirmed via chart + Finviz (internally consistent, Jul 9 close). Entry RSI(14) baseline = 50.06.",
     loading:false
   },
   {
     symbol:"ANF", sector:"Consumer Discretionary — Apparel Retail", dateAdded:"2025-09-26",
     entryPrice:87.0, shortPercent:15.0, rvol:0.43, marketCap:null, sma20:null, sma50:null, deltaRSI:null, tradeType:"real", positionSize:1345.27, pnlDollar:-151.0,
+    priceHistory:[{d:"2025-09-26",p:87.0},{d:"2025-11-20",p:77.23}],
     currentPrice:77.23, lastUpdate:"2025-11-20", returnPct:-11.2, mfe:null, mae:null,
     status:"closed", closeDate:"2025-11-20", closePrice:77.23, closeReturn:-11.2,
     chartImage:null, chartUrl:null, chartNote:null,
@@ -348,6 +358,7 @@ const stocks = [
   {
     symbol:"DPRO", sector:"Technology — Drones/Aerospace-Defense", dateAdded:"2025-09-30",
     entryPrice:8.5, shortPercent:36.4, rvol:1.04, marketCap:null, sma20:null, sma50:null, deltaRSI:null, tradeType:"real", positionSize:1000.25, pnlDollar:610.0,
+    priceHistory:[{d:"2025-09-30",p:8.5},{d:"2025-11-29",p:13.68}],
     currentPrice:13.68, lastUpdate:"2025-11-29", returnPct:61.0, mfe:172.7, mae:-24.2,
     status:"closed", closeDate:"2025-11-29", closePrice:13.68, closeReturn:61.0,
     chartImage:null, chartUrl:null, chartNote:"תעלה/דגל + פריצה",
@@ -357,6 +368,7 @@ const stocks = [
   {
     symbol:"DDD", sector:"Technology — 3D Printing/Industrial", dateAdded:"2025-10-20",
     entryPrice:3.5, shortPercent:29.0, rvol:2.0, marketCap:null, sma20:null, sma50:null, deltaRSI:null, tradeType:"real", positionSize:730.0, pnlDollar:136.1,
+    priceHistory:[{d:"2025-10-20",p:3.5},{d:"2025-11-21",p:4.15}],
     currentPrice:4.15, lastUpdate:"2025-11-21", returnPct:18.6, mfe:31.0, mae:-2.8,
     status:"closed", closeDate:"2025-11-21", closePrice:4.15, closeReturn:18.6,
     chartImage:null, chartUrl:null, chartNote:"ספל ",
@@ -366,6 +378,7 @@ const stocks = [
   {
     symbol:"BEAM", sector:"Healthcare — Biotechnology (Gene Editing)", dateAdded:"2025-10-03",
     entryPrice:25.5, shortPercent:27.9, rvol:0.25, marketCap:null, sma20:null, sma50:null, deltaRSI:null, tradeType:"test", positionSize:986.59, pnlDollar:50.0,
+    priceHistory:[{d:"2025-10-03",p:25.5},{d:"2025-10-06",p:26.79}],
     currentPrice:26.79, lastUpdate:"2025-10-06", returnPct:5.1, mfe:25.9, mae:-4.0,
     status:"closed", closeDate:"2025-10-06", closePrice:26.79, closeReturn:5.1,
     chartImage:null, chartUrl:null, chartNote:null,
@@ -375,6 +388,7 @@ const stocks = [
   {
     symbol:"IBRX", sector:"Healthcare — Biotechnology", dateAdded:"2025-10-09",
     entryPrice:2.46, shortPercent:86.0, rvol:2.4, marketCap:null, sma20:null, sma50:null, deltaRSI:null, tradeType:"real", positionSize:750.0, pnlDollar:-17.86,
+    priceHistory:[{d:"2025-10-09",p:2.46},{d:"2025-10-15",p:2.4}],
     currentPrice:2.4, lastUpdate:"2025-10-15", returnPct:-2.4, mfe:11.1, mae:-3.2,
     status:"closed", closeDate:"2025-10-15", closePrice:2.4, closeReturn:-2.4,
     chartImage:null, chartUrl:null, chartNote:null,
@@ -384,6 +398,7 @@ const stocks = [
   {
     symbol:"IMVT", sector:"Healthcare — Biotechnology", dateAdded:"2025-10-15",
     entryPrice:18.01, shortPercent:null, rvol:null, marketCap:null, sma20:null, sma50:null, deltaRSI:null, tradeType:"real", positionSize:750.0, pnlDollar:22.74,
+    priceHistory:[{d:"2025-10-15",p:18.01},{d:"2025-10-21",p:18.56}],
     currentPrice:18.56, lastUpdate:"2025-10-21", returnPct:3.0, mfe:9.0, mae:-4.5,
     status:"closed", closeDate:"2025-10-21", closePrice:18.56, closeReturn:3.0,
     chartImage:null, chartUrl:null, chartNote:"דגל מקביל",
@@ -393,6 +408,7 @@ const stocks = [
   {
     symbol:"ABCL", sector:"Healthcare — Biotechnology", dateAdded:"2025-11-07",
     entryPrice:3.8, shortPercent:20.0, rvol:0.5, marketCap:null, sma20:null, sma50:null, deltaRSI:null, tradeType:"real", positionSize:750.0, pnlDollar:-282.79,
+    priceHistory:[{d:"2025-11-07",p:3.8},{d:"2025-12-07",p:2.37}],
     currentPrice:2.37, lastUpdate:"2025-12-07", returnPct:-37.7, mfe:6.6, mae:-11.5,
     status:"closed", closeDate:"2025-12-07", closePrice:2.37, closeReturn:-37.7,
     chartImage:null, chartUrl:null, chartNote:null,
@@ -402,6 +418,7 @@ const stocks = [
   {
     symbol:"LUNR", sector:"Industrials — Aerospace/Space", dateAdded:"2025-10-20",
     entryPrice:13.18, shortPercent:27.0, rvol:0.95, marketCap:null, sma20:null, sma50:null, deltaRSI:null, tradeType:"real", positionSize:1125.12, pnlDollar:80.5,
+    priceHistory:[{d:"2025-10-20",p:13.18},{d:"2025-11-14",p:14.12}],
     currentPrice:14.12, lastUpdate:"2025-11-14", returnPct:7.2, mfe:null, mae:null,
     status:"closed", closeDate:"2025-11-14", closePrice:14.12, closeReturn:7.2,
     chartImage:null, chartUrl:null, chartNote:null,
@@ -411,6 +428,7 @@ const stocks = [
   {
     symbol:"DDD", sector:"Technology — 3D Printing/Industrial", dateAdded:"2025-11-07",
     entryPrice:2.2, shortPercent:30.0, rvol:0.81, marketCap:null, sma20:null, sma50:null, deltaRSI:null, tradeType:"real", positionSize:500.0, pnlDollar:-176.47,
+    priceHistory:[{d:"2025-11-07",p:2.2},{d:"2025-11-27",p:1.42}],
     currentPrice:1.42, lastUpdate:"2025-11-27", returnPct:-35.3, mfe:null, mae:null,
     status:"closed", closeDate:"2025-11-27", closePrice:1.42, closeReturn:-35.3,
     chartImage:null, chartUrl:null, chartNote:null,
@@ -420,6 +438,7 @@ const stocks = [
   {
     symbol:"CORZ", sector:"Technology — Bitcoin Mining/Data Centers", dateAdded:"2025-10-27",
     entryPrice:19.97, shortPercent:20.0, rvol:0.8, marketCap:null, sma20:null, sma50:null, deltaRSI:null, tradeType:"real", positionSize:901.0, pnlDollar:96.95,
+    priceHistory:[{d:"2025-10-27",p:19.97},{d:"2025-10-31",p:22.12}],
     currentPrice:22.12, lastUpdate:"2025-10-31", returnPct:10.8, mfe:null, mae:null,
     status:"closed", closeDate:"2025-10-31", closePrice:22.12, closeReturn:10.8,
     chartImage:null, chartUrl:null, chartNote:null,
@@ -555,9 +574,10 @@ function skeletonRow(s){
       <td class="num"><span class="sk sk-pct"></span></td>
       <td class="num"><span class="sk sk-pct"></span></td>
       <td class="num"><span class="sk sk-pct"></span></td>
+      <td><span class="sk sk-sector"></span></td>
       <td><span class="sk sk-badge"></span></td>
     </tr>
-    <tr><td colspan="11" class="sk-caption">Fetching data for ${s.symbol || "…"}</td></tr>
+    <tr><td colspan="12" class="sk-caption">Fetching data for ${s.symbol || "…"}</td></tr>
   `;
 }
 
@@ -592,7 +612,61 @@ function pnl1000(s){
   return 1000 * (ret/100);
 }
 
-let sortDir = null; // null | 'asc' | 'desc'
+function renderSparkline(s){
+  const points = s.priceHistory;
+  if(!points || points.length < 3){
+    return `<span class="spark-empty">—</span>`;
+  }
+  const prices = points.map(p=>p.p);
+  const min = Math.min(...prices), max = Math.max(...prices);
+  const range = (max - min) || 1;
+  const w = 68, h = 24, pad = 3;
+  const stepX = points.length > 1 ? (w - pad*2) / (points.length - 1) : 0;
+  const coords = prices.map((p, i) => {
+    const x = pad + i * stepX;
+    const y = h - pad - ((p - min) / range) * (h - pad*2);
+    return [x, y];
+  });
+  const pathD = coords.map((c,i) => (i===0?"M":"L") + c[0].toFixed(1) + "," + c[1].toFixed(1)).join(" ");
+  const trendUp = prices[prices.length-1] >= prices[0];
+  const color = trendUp ? "var(--up)" : "var(--down)";
+  const lastPoint = coords[coords.length-1];
+  return `
+    <svg width="${w}" height="${h}" class="sparkline" viewBox="0 0 ${w} ${h}">
+      <path d="${pathD}" fill="none" stroke="${color}" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <circle cx="${lastPoint[0].toFixed(1)}" cy="${lastPoint[1].toFixed(1)}" r="2" fill="${color}"/>
+    </svg>
+  `;
+}
+
+// ===== Generic multi-column sorting =====
+let sortState = {key: null, dir: null}; // dir: null | 'asc' | 'desc'
+
+const columnGetters = {
+  symbol: s => s.symbol || "",
+  sector: s => s.sector || "",
+  dateAdded: s => s.dateAdded || "",
+  days: s => { const d = daysHeld(s); return d==null ? -Infinity : d; },
+  entryPrice: s => s.entryPrice ?? -Infinity,
+  currentPrice: s => s.currentPrice ?? -Infinity,
+  returnPct: s => s.returnPct ?? -Infinity,
+  mfe: s => s.mfe ?? -Infinity,
+  mae: s => s.mae ?? Infinity,
+  pnl1k: s => { const v = pnl1000(s); return v==null ? -Infinity : v; },
+  status: s => s.status || "",
+};
+
+function compareBy(key, a, b, dir){
+  const getter = columnGetters[key];
+  let va = getter(a), vb = getter(b);
+  let cmp;
+  if(typeof va === "string" || typeof vb === "string"){
+    cmp = String(va).localeCompare(String(vb));
+  } else {
+    cmp = va - vb;
+  }
+  return dir === "asc" ? cmp : -cmp;
+}
 
 function render(){
   const tbody = document.getElementById('tbody');
@@ -600,16 +674,18 @@ function render(){
   const emptyState = document.getElementById('emptyState');
   tbody.innerHTML = "";
 
-  const arrowEl = document.getElementById('sortArrow');
-  if(arrowEl) arrowEl.textContent = sortDir==='asc' ? '▲' : sortDir==='desc' ? '▼' : '⇅';
+  document.querySelectorAll('.sort-arrow').forEach(el=>{
+    const key = el.getAttribute('data-arrow');
+    if(key === sortState.key){
+      el.textContent = sortState.dir === 'asc' ? '▲' : sortState.dir === 'desc' ? '▼' : '⇅';
+    } else {
+      el.textContent = '⇅';
+    }
+  });
 
   let displayStocks = [...stocks];
-  if(sortDir){
-    displayStocks.sort((a,b)=>{
-      const da = a.dateAdded || '';
-      const db = b.dateAdded || '';
-      return sortDir==='asc' ? da.localeCompare(db) : db.localeCompare(da);
-    });
+  if(sortState.key && sortState.dir){
+    displayStocks.sort((a,b) => compareBy(sortState.key, a, b, sortState.dir));
   }
 
   if(stocks.length===0){
@@ -633,7 +709,7 @@ function render(){
     tr.className = "data-row " + (s.status==="open" ? "open" : "");
     tr.innerHTML = `
       <td class="sym">${s.symbol}</td>
-      <td>${s.sector||"—"}</td>
+      <td class="sector-cell">${s.sector||"—"}</td>
       <td class="num">${s.dateAdded||"—"}</td>
       <td class="num">${days!=null?days+"d":"—"}</td>
       <td class="num">${fmtNum(s.entryPrice)}</td>
@@ -642,6 +718,7 @@ function render(){
       <td class="num up">${s.mfe!=null?"+"+s.mfe.toFixed(1)+"%":"—"}</td>
       <td class="num down">${s.mae!=null?s.mae.toFixed(1)+"%":"—"}</td>
       <td class="num ${pctClass(pnl1k)}">${pnl1k!=null?(pnl1k>0?"+$":"-$")+Math.abs(pnl1k).toFixed(0):"—"}</td>
+      <td class="chart-cell">${renderSparkline(s)}</td>
       <td><span class="badge status-${s.status}">${s.status==="open"?"Open":"Closed"}</span></td>
     `;
     tr.addEventListener('click', () => toggleDetail(idx));
@@ -650,7 +727,7 @@ function render(){
     const dtr = document.createElement('tr');
     dtr.className = "detail-row";
     dtr.id = "detail-"+idx;
-    dtr.innerHTML = `<td colspan="11"><div class="detail" id="detail-inner-${idx}">
+    dtr.innerHTML = `<td colspan="12"><div class="detail" id="detail-inner-${idx}">
       <div class="detail-grid">
         <div class="dfield">
           <label><span class="tt">Short %<span class="tt-box">Percent of float sold short. Higher values mean more potential short-covering fuel.</span></span></label>
@@ -720,26 +797,42 @@ function toggleDetail(idx){
   if(el) el.classList.toggle('show');
 }
 
+function actualPnl(s){
+  // Real dollar P&L based on actual money risked (positionSize), for open (unrealized) or closed (realized) alike.
+  if(s.positionSize == null) return null;
+  const ret = s.status === "closed" ? s.closeReturn : s.returnPct;
+  if(ret == null || isNaN(ret)) return null;
+  return s.positionSize * (ret / 100);
+}
+
 function renderStats(){
   const statsEl = document.getElementById('stats');
-  const total = stocks.length;
-  const open = stocks.filter(s=>s.status==="open" && !s.loading).length;
-  const closed = stocks.filter(s=>s.status==="closed");
-  const avgClosedReturn = closed.length
-    ? (closed.reduce((a,s)=>a+(s.closeReturn||0),0)/closed.length).toFixed(1)
+  const valid = stocks.filter(s=>!s.loading);
+  const total = valid.length;
+  const open = valid.filter(s=>s.status==="open").length;
+  const closed = valid.filter(s=>s.status==="closed");
+
+  // Overall return across EVERY position, open + closed together
+  const allReturns = valid
+    .map(s => s.status==="closed" ? s.closeReturn : s.returnPct)
+    .filter(v => v!=null && !isNaN(v));
+  const overallReturn = allReturns.length
+    ? (allReturns.reduce((a,v)=>a+v,0)/allReturns.length)
     : null;
-  const realClosedWithPnl = closed.filter(s=>s.tradeType==="real" && s.pnlDollar!=null);
-  const totalPnl = realClosedWithPnl.length
-    ? realClosedWithPnl.reduce((a,s)=>a+s.pnlDollar,0)
+
+  // Total $ P&L across every position (open unrealized + closed realized) with a known position size
+  const realWithPnl = valid.filter(s=>s.tradeType==="real" && actualPnl(s)!=null);
+  const totalPnl = realWithPnl.length
+    ? realWithPnl.reduce((a,s)=>a+actualPnl(s),0)
     : null;
-  const testCount = closed.filter(s=>s.tradeType==="test").length;
+  const testCount = valid.filter(s=>s.tradeType==="test").length;
 
   statsEl.innerHTML = `
     <div class="stat"><b>${total}</b><span>Total</span></div>
     <div class="stat"><b>${open}</b><span>Open</span></div>
     <div class="stat"><b>${closed.length}</b><span>Closed</span></div>
-    <div class="stat"><b class="${avgClosedReturn>0?'up':(avgClosedReturn<0?'down':'')}">${avgClosedReturn!==null?fmtPct(parseFloat(avgClosedReturn)):"—"}</b><span>Avg. return (closed, all)</span></div>
-    <div class="stat"><b class="${totalPnl>0?'up':(totalPnl<0?'down':'')}">${totalPnl!==null?(totalPnl>0?"+$":"-$")+Math.abs(totalPnl).toLocaleString(undefined,{maximumFractionDigits:0}):"—"}</b><span>Total $ P&L (${realClosedWithPnl.length} real${testCount?", "+testCount+" test excl.":""})</span></div>
+    <div class="stat"><b class="${overallReturn>0?'up':(overallReturn<0?'down':'')}">${overallReturn!==null?fmtPct(overallReturn):"—"}</b><span>Total Return (open+closed)</span></div>
+    <div class="stat"><b class="${totalPnl>0?'up':(totalPnl<0?'down':'')}">${totalPnl!==null?(totalPnl>0?"+$":"-$")+Math.abs(totalPnl).toLocaleString(undefined,{maximumFractionDigits:0}):"—"}</b><span>Total $ P&L (${realWithPnl.length} real${testCount?", "+testCount+" test excl.":""})</span></div>
   `;
 }
 
@@ -790,9 +883,20 @@ function renderAnalytics(){
 
 document.getElementById('footerNote').textContent = "Last refreshed: " + new Date().toLocaleDateString('en-US');
 
-document.getElementById('th-added').addEventListener('click', () => {
-  sortDir = sortDir === 'asc' ? 'desc' : sortDir === 'desc' ? null : 'asc';
-  render();
+document.querySelectorAll('#tbl thead th.sortable').forEach(th => {
+  th.addEventListener('click', () => {
+    const key = th.getAttribute('data-key');
+    if(sortState.key !== key){
+      sortState = {key, dir: 'asc'};
+    } else if(sortState.dir === 'asc'){
+      sortState = {key, dir: 'desc'};
+    } else if(sortState.dir === 'desc'){
+      sortState = {key: null, dir: null};
+    } else {
+      sortState = {key, dir: 'asc'};
+    }
+    render();
+  });
 });
 
 render();
