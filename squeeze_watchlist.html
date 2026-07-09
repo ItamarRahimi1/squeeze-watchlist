@@ -249,7 +249,8 @@ const stocks = [
   {
     symbol:"IOVA", sector:"Healthcare — Biotechnology", dateAdded:"2026-07-03",
     entryPrice:4.31, shortPercent:26.68, rvol:1.38, marketCap:"1.92B", sma20:4.09, sma50:3.86, deltaRSI:null, tradeType:"real", positionSize:null, pnlDollar:null,
-    currentPrice:4.415, lastUpdate:"2026-07-09", returnPct:2.44, mfe:2.44, mae:-2.78,
+    priceHistory:[{d:"2026-07-06",p:4.19},{d:"2026-07-07",p:4.35},{d:"2026-07-08",p:4.28},{d:"2026-07-09",p:4.37}],
+    currentPrice:4.37, lastUpdate:"2026-07-10", returnPct:1.39, mfe:1.39, mae:-2.78,
     status:"open", closeDate:null, closePrice:null, closeReturn:null,
     chartImage:null, chartUrl:null, chartNote:null,
     notes:"All core fields confirmed via chart + Finviz screenshots (internally consistent: price & volume match exactly). Entry RSI(14) baseline = 56.42 — ΔRSI will be calculated once this position is updated against a later RSI reading.",
@@ -258,7 +259,8 @@ const stocks = [
   {
     symbol:"BLSH", sector:"Technology — Software Infrastructure (crypto exchange)", dateAdded:"2026-07-03",
     entryPrice:25.57, shortPercent:32.91, rvol:1.22, marketCap:"3.84B", sma20:25.53, sma50:33.16, deltaRSI:null, tradeType:"real", positionSize:null, pnlDollar:null,
-    currentPrice:24.81, lastUpdate:"2026-07-09", returnPct:-2.97, mfe:3.91, mae:-2.97,
+    priceHistory:[{d:"2026-07-06",p:26.57},{d:"2026-07-07",p:25.77},{d:"2026-07-08",p:25.5},{d:"2026-07-09",p:24.8}],
+    currentPrice:24.8, lastUpdate:"2026-07-10", returnPct:-3.01, mfe:3.91, mae:-3.01,
     status:"open", closeDate:null, closePrice:null, closeReturn:null,
     chartImage:null, chartUrl:null, chartNote:null,
     notes:"⚠ RVOL 1.22x is BELOW the 2x hard filter threshold from Layer 1 architecture — does not currently meet the volume trigger. Price is well under SMA50 ($33.16) and SMA200 ($40.80), i.e. a downtrend, not a breakout setup. High short float (32.9%) is fuel but not yet ignited. Entry RSI(14) baseline = 43.26. Confirmed via chart + Finviz (internally consistent).",
@@ -267,7 +269,8 @@ const stocks = [
   {
     symbol:"FIG", sector:"Technology — Software (Design/Collaboration)", dateAdded:"2026-07-03",
     entryPrice:21.34, shortPercent:39.24, rvol:1.26, marketCap:"11.28B", sma20:19.39, sma50:20.24, deltaRSI:null, tradeType:"real", positionSize:null, pnlDollar:null,
-    currentPrice:21.9947, lastUpdate:"2026-07-09", returnPct:3.07, mfe:3.98, mae:-1.22,
+    priceHistory:[{d:"2026-07-06",p:21.08},{d:"2026-07-07",p:22.19},{d:"2026-07-08",p:21.67},{d:"2026-07-09",p:22.26}],
+    currentPrice:22.26, lastUpdate:"2026-07-10", returnPct:4.31, mfe:4.31, mae:-1.22,
     status:"open", closeDate:null, closePrice:null, closeReturn:null,
     chartImage:null, chartUrl:null, chartNote:"+9.49% move today, reclaimed SMA20 and SMA50, still well below SMA200 ($32.31) — early recovery inside a longer downtrend.",
     notes:"⚠ RVOL 1.26x is BELOW the 2x hard filter threshold — close but not confirmed. Highest short float of current watchlist (39.24%). Entry RSI(14) baseline = 56.03. IPO Jul 31, 2025. Confirmed via chart + Finviz (internally consistent).",
@@ -276,7 +279,8 @@ const stocks = [
   {
     symbol:"ABR", sector:"Real Estate — Mortgage REIT", dateAdded:"2026-07-03",
     entryPrice:5.27, shortPercent:null, rvol:null, marketCap:null, sma20:null, sma50:6.11, deltaRSI:null, tradeType:"real", positionSize:null, pnlDollar:null,
-    currentPrice:4.935, lastUpdate:"2026-07-09", returnPct:-6.36, mfe:0, mae:-6.64,
+    priceHistory:[{d:"2026-07-06",p:4.98},{d:"2026-07-07",p:4.94},{d:"2026-07-08",p:4.92},{d:"2026-07-09",p:4.96}],
+    currentPrice:4.96, lastUpdate:"2026-07-10", returnPct:-5.88, mfe:0, mae:-6.64,
     status:"open", closeDate:null, closePrice:null, closeReturn:null,
     chartImage:null, chartUrl:null, chartNote:null,
     notes:"⏳ PENDING: market cap, SMA20, RSI, Short%, RVOL not yet confirmed — source was a multi-chart grid image showing price/SMA50/SMA200 only. Send a Finviz snapshot to complete. SMA200 ≈ 8.24 (low confidence, small text in source image).",
@@ -285,7 +289,8 @@ const stocks = [
   {
     symbol:"CHH", sector:"Consumer Discretionary — Hotels/Lodging", dateAdded:"2026-07-03",
     entryPrice:112.37, shortPercent:null, rvol:null, marketCap:null, sma20:null, sma50:110.07, deltaRSI:null, tradeType:"real", positionSize:null, pnlDollar:null,
-    currentPrice:109.37, lastUpdate:"2026-07-09", returnPct:-2.67, mfe:0, mae:-5.32,
+    priceHistory:[{d:"2026-07-06",p:107.67},{d:"2026-07-07",p:110.95},{d:"2026-07-08",p:106.39},{d:"2026-07-09",p:109.61}],
+    currentPrice:109.61, lastUpdate:"2026-07-10", returnPct:-2.46, mfe:0, mae:-5.32,
     status:"open", closeDate:null, closePrice:null, closeReturn:null,
     chartImage:null, chartUrl:null, chartNote:null,
     notes:"⏳ PENDING: market cap, SMA20, RSI, Short%, RVOL not yet confirmed — source was a multi-chart grid image showing price/SMA50/SMA200 only. Send a Finviz snapshot to complete. SMA200 ≈ 103.61 (low confidence, small text in source image).",
@@ -294,7 +299,8 @@ const stocks = [
   {
     symbol:"ENOV", sector:"Healthcare — Medical Devices (Orthopedics)", dateAdded:"2026-07-03",
     entryPrice:22.50, shortPercent:null, rvol:null, marketCap:null, sma20:null, sma50:23.28, deltaRSI:null, tradeType:"real", positionSize:null, pnlDollar:null,
-    currentPrice:24.76, lastUpdate:"2026-07-09", returnPct:10.04, mfe:15.11, mae:0,
+    priceHistory:[{d:"2026-07-06",p:25.9},{d:"2026-07-07",p:25.52},{d:"2026-07-08",p:23.63},{d:"2026-07-09",p:25.22}],
+    currentPrice:25.22, lastUpdate:"2026-07-10", returnPct:12.09, mfe:15.11, mae:0,
     status:"open", closeDate:null, closePrice:null, closeReturn:null,
     chartImage:null, chartUrl:null, chartNote:null,
     notes:"⏳ PENDING: market cap, SMA20, RSI, Short%, RVOL not yet confirmed — source was a multi-chart grid image showing price/SMA50/SMA200 only. Send a Finviz snapshot to complete. SMA200 ≈ 25.92.",
@@ -303,7 +309,8 @@ const stocks = [
   {
     symbol:"EPAM", sector:"Technology — IT Services/Software Consulting", dateAdded:"2026-07-03",
     entryPrice:88.27, shortPercent:null, rvol:null, marketCap:null, sma20:null, sma50:98.04, deltaRSI:null, tradeType:"real", positionSize:null, pnlDollar:null,
-    currentPrice:86.94, lastUpdate:"2026-07-09", returnPct:-1.51, mfe:1.45, mae:-2.58,
+    priceHistory:[{d:"2026-07-06",p:86.85},{d:"2026-07-07",p:89.55},{d:"2026-07-08",p:85.99},{d:"2026-07-09",p:87.29}],
+    currentPrice:87.29, lastUpdate:"2026-07-10", returnPct:-1.11, mfe:1.45, mae:-2.58,
     status:"open", closeDate:null, closePrice:null, closeReturn:null,
     chartImage:null, chartUrl:null, chartNote:null,
     notes:"⏳ PENDING: market cap, SMA20, RSI, Short%, RVOL not yet confirmed — source was a multi-chart grid image showing price/SMA50/SMA200 only. Send a Finviz snapshot to complete. SMA200 ≈ 151.29.",
@@ -312,7 +319,8 @@ const stocks = [
   {
     symbol:"EYPT", sector:"Healthcare — Biotechnology/Pharmaceuticals", dateAdded:"2026-07-03",
     entryPrice:13.98, shortPercent:null, rvol:null, marketCap:null, sma20:null, sma50:13.17, deltaRSI:null, tradeType:"real", positionSize:null, pnlDollar:null,
-    currentPrice:14.6, lastUpdate:"2026-07-09", returnPct:4.43, mfe:4.43, mae:0,
+    priceHistory:[{d:"2026-07-06",p:14.44},{d:"2026-07-07",p:14.02},{d:"2026-07-08",p:14.01},{d:"2026-07-09",p:14.84}],
+    currentPrice:14.84, lastUpdate:"2026-07-10", returnPct:6.15, mfe:6.15, mae:0,
     status:"open", closeDate:null, closePrice:null, closeReturn:null,
     chartImage:null, chartUrl:null, chartNote:null,
     notes:"⏳ PENDING: market cap, SMA20, RSI, Short%, RVOL not yet confirmed — source was a multi-chart grid image showing price/SMA50/SMA200 only. Send a Finviz snapshot to complete. SMA200 value was not legible in source image.",
@@ -321,7 +329,8 @@ const stocks = [
   {
     symbol:"GOGO", sector:"Technology — Inflight Connectivity/Communication Services", dateAdded:"2026-07-03",
     entryPrice:3.57, shortPercent:null, rvol:null, marketCap:null, sma20:null, sma50:3.93, deltaRSI:null, tradeType:"real", positionSize:null, pnlDollar:null,
-    currentPrice:3.595, lastUpdate:"2026-07-09", returnPct:0.7, mfe:7.28, mae:-0.56,
+    priceHistory:[{d:"2026-07-06",p:3.83},{d:"2026-07-07",p:3.55},{d:"2026-07-08",p:3.55},{d:"2026-07-09",p:3.61}],
+    currentPrice:3.61, lastUpdate:"2026-07-10", returnPct:1.12, mfe:7.28, mae:-0.56,
     status:"open", closeDate:null, closePrice:null, closeReturn:null,
     chartImage:null, chartUrl:null, chartNote:null,
     notes:"⏳ PENDING: market cap, SMA20, RSI, Short%, RVOL not yet confirmed — source was a multi-chart grid image showing price/SMA50/SMA200 only. Send a Finviz snapshot to complete. SMA200 ≈ 5.52.",
@@ -420,7 +429,8 @@ const stocks = [
   {
     symbol:"WYFI", sector:"Technology — Information Technology Services (data center/crypto infra)", dateAdded:"2026-07-06",
     entryPrice:35.37, shortPercent:34.37, rvol:1.06, marketCap:"1.37B", sma20:32.98, sma50:27.64, deltaRSI:null, tradeType:"real", positionSize:null, pnlDollar:null,
-    currentPrice:39.76, lastUpdate:"2026-07-09", returnPct:12.41, mfe:12.41, mae:-5.51,
+    priceHistory:[{d:"2026-07-06",p:35.54},{d:"2026-07-07",p:33.42},{d:"2026-07-08",p:36.74},{d:"2026-07-09",p:38.84}],
+    currentPrice:38.84, lastUpdate:"2026-07-10", returnPct:9.81, mfe:9.81, mae:-5.51,
     status:"open", closeDate:null, closePrice:null, closeReturn:null,
     chartImage:null, chartUrl:null, chartNote:"+12.48% today, already up 204% this quarter and 123% over 6 months — late-stage move, not an early breakout.",
     notes:"⚠ RVOL 1.06x is BELOW the 2x hard filter threshold. High short float (34.37%) but most of the squeeze move (if any) may already be behind it given the huge quarterly performance. Entry RSI(14) baseline = 53.92. IPO Aug 07, 2025. Confirmed via chart + Finviz (internally consistent).",
@@ -430,7 +440,8 @@ const stocks = [
   {
     symbol:"CABA", sector:"Healthcare — Biotechnology", dateAdded:"2026-07-08",
     entryPrice:3.07, shortPercent:null, rvol:null, marketCap:null, sma20:null, sma50:3.31, deltaRSI:null, tradeType:"real", positionSize:null, pnlDollar:null,
-    currentPrice:3.1936, lastUpdate:"2026-07-09", returnPct:4.03, mfe:4.03, mae:0,
+    priceHistory:[{d:"2026-07-08",p:3.13},{d:"2026-07-09",p:3.115}],
+    currentPrice:3.115, lastUpdate:"2026-07-10", returnPct:1.47, mfe:1.95, mae:0,
     status:"open", closeDate:null, closePrice:null, closeReturn:null,
     chartImage:null, chartUrl:null, chartNote:"Chart data from Jul 6 (2 days stale relative to add date). -3.76% that day.",
     notes:"⏳ PENDING: market cap, SMA20, RSI, Short%, RVOL not yet confirmed — source was a multi-chart grid image showing price/SMA50/SMA200 only. Send a Finviz snapshot to complete.",
@@ -439,7 +450,8 @@ const stocks = [
   {
     symbol:"HPK", sector:"Energy — Oil & Gas E&P", dateAdded:"2026-07-08",
     entryPrice:7.34, shortPercent:null, rvol:null, marketCap:null, sma20:null, sma50:7.12, deltaRSI:null, tradeType:"real", positionSize:null, pnlDollar:null,
-    currentPrice:6.92, lastUpdate:"2026-07-09", returnPct:-5.72, mfe:1.36, mae:-5.72,
+    priceHistory:[{d:"2026-07-08",p:7.44},{d:"2026-07-09",p:7.0}],
+    currentPrice:7.0, lastUpdate:"2026-07-10", returnPct:-4.63, mfe:1.36, mae:-4.63,
     status:"open", closeDate:null, closePrice:null, closeReturn:null,
     chartImage:null, chartUrl:null, chartNote:"+10.92% today.",
     notes:"⏳ PENDING: market cap, SMA20, RSI, Short%, RVOL not yet confirmed — source was a multi-chart grid image showing price/SMA50/SMA200 only. Send a Finviz snapshot to complete.",
@@ -448,7 +460,8 @@ const stocks = [
   {
     symbol:"KRUS", sector:"Consumer Discretionary — Restaurants", dateAdded:"2026-07-08",
     entryPrice:53.55, shortPercent:null, rvol:null, marketCap:null, sma20:null, sma50:52.53, deltaRSI:null, tradeType:"real", positionSize:null, pnlDollar:null,
-    currentPrice:52.95, lastUpdate:"2026-07-09", returnPct:-1.12, mfe:0, mae:-1.12,
+    priceHistory:[{d:"2026-07-08",p:53.32},{d:"2026-07-09",p:51.73}],
+    currentPrice:51.73, lastUpdate:"2026-07-10", returnPct:-3.4, mfe:0, mae:-3.4,
     status:"open", closeDate:null, closePrice:null, closeReturn:null,
     chartImage:null, chartUrl:null, chartNote:"+1.23% today.",
     notes:"⏳ PENDING: market cap, SMA20, RSI, Short%, RVOL not yet confirmed — source was a multi-chart grid image showing price/SMA50/SMA200 only. Send a Finviz snapshot to complete.",
@@ -457,7 +470,8 @@ const stocks = [
   {
     symbol:"MMED", sector:"Healthcare — Biotechnology (Psychedelics)", dateAdded:"2026-07-08",
     entryPrice:14.95, shortPercent:null, rvol:null, marketCap:null, sma20:null, sma50:13.14, deltaRSI:null, tradeType:"real", positionSize:null, pnlDollar:null,
-    currentPrice:15.02, lastUpdate:"2026-07-09", returnPct:0.47, mfe:0.47, mae:0,
+    priceHistory:[{d:"2026-07-08",p:15.02},{d:"2026-07-09",p:15.05}],
+    currentPrice:15.05, lastUpdate:"2026-07-10", returnPct:0.67, mfe:0.67, mae:0,
     status:"open", closeDate:null, closePrice:null, closeReturn:null,
     chartImage:null, chartUrl:null, chartNote:"-2.70% today. SMA200 not available (insufficient trading history shown).",
     notes:"⏳ PENDING: market cap, SMA20, RSI, Short%, RVOL not yet confirmed — source was a multi-chart grid image showing price/SMA50/SMA200 only. Send a Finviz snapshot to complete.",
@@ -466,7 +480,8 @@ const stocks = [
   {
     symbol:"OPEN", sector:"Real Estate — Real Estate Services (iBuying)", dateAdded:"2026-07-08",
     entryPrice:4.76, shortPercent:null, rvol:null, marketCap:null, sma20:null, sma50:4.76, deltaRSI:null, tradeType:"real", positionSize:null, pnlDollar:null,
-    currentPrice:5.225, lastUpdate:"2026-07-09", returnPct:9.77, mfe:9.77, mae:0,
+    priceHistory:[{d:"2026-07-08",p:4.79},{d:"2026-07-09",p:5.3}],
+    currentPrice:5.3, lastUpdate:"2026-07-10", returnPct:11.34, mfe:11.34, mae:0,
     status:"open", closeDate:null, closePrice:null, closeReturn:null,
     chartImage:null, chartUrl:null, chartNote:"-0.52% today. Price sitting almost exactly on its own SMA50 — a pivot point worth watching.",
     notes:"⏳ PENDING: market cap, SMA20, RSI, Short%, RVOL not yet confirmed — source was a multi-chart grid image showing price/SMA50/SMA200 only. Send a Finviz snapshot to complete.",
@@ -475,7 +490,8 @@ const stocks = [
   {
     symbol:"PENG", sector:"Technology — Data Center Infrastructure/Hardware", dateAdded:"2026-07-08",
     entryPrice:77.62, shortPercent:null, rvol:null, marketCap:null, sma20:null, sma50:54.79, deltaRSI:null, tradeType:"real", positionSize:null, pnlDollar:null,
-    currentPrice:83.125, lastUpdate:"2026-07-09", returnPct:7.09, mfe:7.09, mae:0,
+    priceHistory:[{d:"2026-07-08",p:78.47},{d:"2026-07-09",p:81.39}],
+    currentPrice:81.39, lastUpdate:"2026-07-10", returnPct:4.86, mfe:4.86, mae:0,
     status:"open", closeDate:null, closePrice:null, closeReturn:null,
     chartImage:null, chartUrl:null, chartNote:"⚡ +23.78% today — very large single-day move, well above SMA50/SMA200. High-momentum, chase-risk setup.",
     notes:"⏳ PENDING: market cap, SMA20, RSI, Short%, RVOL not yet confirmed — source was a multi-chart grid image showing price/SMA50/SMA200 only. Send a Finviz snapshot to complete.",
@@ -484,7 +500,8 @@ const stocks = [
   {
     symbol:"RIVN", sector:"Consumer Discretionary — Electric Vehicles", dateAdded:"2026-07-08",
     entryPrice:16.62, shortPercent:null, rvol:null, marketCap:null, sma20:null, sma50:15.64, deltaRSI:null, tradeType:"real", positionSize:null, pnlDollar:null,
-    currentPrice:18.115, lastUpdate:"2026-07-09", returnPct:9.0, mfe:9.0, mae:0,
+    priceHistory:[{d:"2026-07-08",p:16.66},{d:"2026-07-09",p:18.12}],
+    currentPrice:18.12, lastUpdate:"2026-07-10", returnPct:9.03, mfe:9.03, mae:0,
     status:"open", closeDate:null, closePrice:null, closeReturn:null,
     chartImage:null, chartUrl:null, chartNote:"+0.79% today.",
     notes:"⏳ PENDING: market cap, SMA20, RSI, Short%, RVOL not yet confirmed — source was a multi-chart grid image showing price/SMA50/SMA200 only. Send a Finviz snapshot to complete.",
@@ -493,7 +510,8 @@ const stocks = [
   {
     symbol:"RXT", sector:"Technology — Cloud/IT Services", dateAdded:"2026-07-08",
     entryPrice:6.37, shortPercent:null, rvol:null, marketCap:null, sma20:null, sma50:5.05, deltaRSI:null, tradeType:"real", positionSize:null, pnlDollar:null,
-    currentPrice:4.395, lastUpdate:"2026-07-09", returnPct:-31.0, mfe:3.3, mae:-31.0,
+    priceHistory:[{d:"2026-07-08",p:6.58},{d:"2026-07-09",p:4.37}],
+    currentPrice:4.37, lastUpdate:"2026-07-10", returnPct:-31.4, mfe:3.3, mae:-31.4,
     status:"open", closeDate:null, closePrice:null, closeReturn:null,
     chartImage:null, chartUrl:null, chartNote:"-5.77% today.",
     notes:"⏳ PENDING: market cap, SMA20, RSI, Short%, RVOL not yet confirmed — source was a multi-chart grid image showing price/SMA50/SMA200 only. Send a Finviz snapshot to complete.",
@@ -502,7 +520,8 @@ const stocks = [
   {
     symbol:"SOFI", sector:"Financial Services — Fintech/Consumer Lending", dateAdded:"2026-07-08",
     entryPrice:17.49, shortPercent:null, rvol:null, marketCap:null, sma20:null, sma50:16.84, deltaRSI:null, tradeType:"real", positionSize:null, pnlDollar:null,
-    currentPrice:18.505, lastUpdate:"2026-07-09", returnPct:5.8, mfe:5.8, mae:0,
+    priceHistory:[{d:"2026-07-08",p:17.73},{d:"2026-07-09",p:18.62}],
+    currentPrice:18.62, lastUpdate:"2026-07-10", returnPct:6.46, mfe:6.46, mae:0,
     status:"open", closeDate:null, closePrice:null, closeReturn:null,
     chartImage:null, chartUrl:null, chartNote:"-1.49% today.",
     notes:"⏳ PENDING: market cap, SMA20, RSI, Short%, RVOL not yet confirmed — source was a multi-chart grid image showing price/SMA50/SMA200 only. Send a Finviz snapshot to complete.",
